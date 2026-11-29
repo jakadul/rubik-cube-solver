@@ -1114,7 +1114,6 @@ var solution = "";
 var useSeparator = false;
 
 function Solve(c) {
-	globalThis.__USED = 0;
 	c.temps = new CubieCube();
 	for (var i=0; i<6; i++) {
 		twist[i] = c.getTwistSym();
@@ -1141,7 +1140,7 @@ function Solve(c) {
 	solution = null;
 	sol = (typeof globalThis.__MAXLEN==='number')?globalThis.__MAXLEN:22;
 	for (length1=0; length1<sol; length1++) {
-		maxlength2 = Math.min(sol/2+1, sol-length1);
+		maxlength2 = Math.min((typeof globalThis.__P2RATIO==='number'?globalThis.__P2RATIO:0.5)*sol+1, sol-length1);
 		for (urfidx=0; urfidx<6; urfidx++) {
 			corn[0] = corn0[urfidx];
 			csym[0] = csym0[urfidx];
@@ -1163,8 +1162,7 @@ function Solve(c) {
 }
 
 function phase1(twist, tsym, flip, fsym, slice, maxl, lm) {
-	if (globalThis.__BUDGET !== undefined) { globalThis.__USED=(globalThis.__USED||0)+1; if (--globalThis.__BUDGET < 0) { globalThis.__ABORT = true; return false; } }
-	if (globalThis.__ABORT) return false;
+
 	if (twist==0 && flip==0 && slice==0 && maxl < 5) {
 		return maxl == 0 && init2();
 	}

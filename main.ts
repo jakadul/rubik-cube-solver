@@ -16,6 +16,8 @@ const OUT = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 // The whole set's node budget. One CPU under one wall, so the search is cut by work, never by time.
 const SET_NODES = 90_000_000;
 const SHORT_CAP = 20;
+// Find phase 2 deeper relative to phase 1: the lever that shortens the answer.
+const P2_RATIO = 0.75;
 const PLAIN_CAP = 22;
 const PLAIN_NODES = 12_000_000;
 const PER_CUBE = 25_000_000;
@@ -30,8 +32,7 @@ function asMoves(answer) {
 
 function search(state, cap, nodes) {
   globalThis.__MAXLEN = cap;
-  globalThis.__ABORT = false;
-  globalThis.__BUDGET = nodes;
+  globalThis.__P2RATIO = P2_RATIO;
   let answer;
   try {
     answer = m2solve(state);
