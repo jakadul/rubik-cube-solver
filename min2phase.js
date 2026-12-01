@@ -1140,6 +1140,7 @@ function Solve(c) {
 	solution = null;
 	sol = (typeof globalThis.__MAXLEN==='number')?globalThis.__MAXLEN:22;
 	for (length1=0; length1<sol; length1++) {
+		if (globalThis.__ABORT || globalThis.__USED > (globalThis.__LIMIT||Infinity)) return "Error 7";
 		maxlength2 = Math.min((typeof globalThis.__P2RATIO==='number'?globalThis.__P2RATIO:0.5)*sol+1, sol-length1);
 		for (urfidx=0; urfidx<6; urfidx++) {
 			corn[0] = corn0[urfidx];
@@ -1162,6 +1163,8 @@ function Solve(c) {
 }
 
 function phase1(twist, tsym, flip, fsym, slice, maxl, lm) {
+	globalThis.__USED = (globalThis.__USED||0) + 1;
+	if (globalThis.__USED > (globalThis.__LIMIT||Infinity)) { globalThis.__ABORT = true; return false; }
 
 	if (twist==0 && flip==0 && slice==0 && maxl < 5) {
 		return maxl == 0 && init2();
